@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085559-81B9-NathansonTorsionGroupNontrivialProductSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be an infinite torsion group. For a subset $B\\subseteq G$ and a positive integer $h$, let $B^h$ be the set of ordered products of exactly $h$ elements of $B$, with repetitions allowed. Write $\\mathbb N_{>0}=\\{1,2,\\ldots\\}$.\n\nA sequence $(A_q)_{q\\ge 1}$ of subsets of $G$ is asymptotically strictly decreasing if $A_{q+1}\\subseteq A_q$ for every $q\\ge 1$ and $A_{q+1}\\ne A_q$ for infinitely many $q$. Its product intersection spectrum is\n$$\nH((A_q))=\\left\\{h\\in\\mathbb N_{>0}:\\left(\\bigcap_{q\\ge1} A_q\\right)^h=\\bigcap_{q\\ge1} A_q^h\\right\\}.\n$$\nThe common intersection is allowed to be empty.\n\nMust every such $G$ admit an asymptotically strictly decreasing sequence $(A_q)_{q\\ge1}$ for which $H((A_q))\\ne\\{1\\}$ and $H((A_q))\\ne\\mathbb N_{>0}$?",
+          "title": "Nathanson’s Problem 9 on nontrivial proper product intersection spectra in infinite torsion groups",
+          "value": "The question asks whether exact-length products can commute with a decreasing intersection at some length greater than one and fail to commute at another length, inside every infinite torsion group."
+        },
+        "zh": {
+          "statement": "设 $G$ 是无限挠群。对任意子集 $B\\subseteq G$ 和正整数 $h$，用 $B^h$ 表示恰取 $h$ 个 $B$ 中的元素按顺序相乘所得的集合，允许重复取同一元素。记 $\\mathbb N_{>0}=\\{1,2,\\ldots\\}$。\n\n称 $G$ 的子集序列 $(A_q)_{q\\ge 1}$ 渐近严格递减，如果对每个 $q\\ge 1$ 都有 $A_{q+1}\\subseteq A_q$，且有无穷多个 $q$ 满足 $A_{q+1}\\ne A_q$。该序列的乘积交集谱定义为\n$$\nH((A_q))=\\left\\{h\\in\\mathbb N_{>0}:\\left(\\bigcap_{q\\ge1} A_q\\right)^h=\\bigcap_{q\\ge1} A_q^h\\right\\}.\n$$\n共同交集可以为空。\n\n对每个这样的 $G$，是否都存在一个渐近严格递减的序列 $(A_q)_{q\\ge1}$，使得 $H((A_q))\\ne\\{1\\}$ 且 $H((A_q))\\ne\\mathbb N_{>0}$？",
+          "title": "Nathanson 第 9 题（无限挠群中非平凡乘积交集谱的存在性）",
+          "value": "本题问在任意无限挠群内，能否使定长乘积与递减交集在某个大于一的次数可交换，同时在另一次数不可交换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "§4, p. 18, final question of Problem 9, beginning “Must there exist X …”.",
+        "path": "README.md",
+        "prior_credit": "Nathanson posed the existence question in Problem 9. TrureTuring contributors formalized an affirmative answer for every infinite group in NathansonProblem9.result, using an infinite Ramsey theorem formalized by Yann Pequignot.",
+        "revision": "f74b7f9b8951084368222a090a242cf8c7633312",
+        "sha256": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69"
+      },
+      "state": "preparing",
+      "target_digest": "c3fb026be4d383a3773413a856044cf039029aa9c7b4fe1e50b964ad0d53716f"
+    }
+  }
 }
