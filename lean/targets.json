@@ -24,6 +24,30 @@
           "value": "本题问在任意无限挠群内，能否使定长乘积与递减交集在某个大于一的次数可交换，同时在另一次数不可交换。"
         }
       },
+      "review": {
+        "boundary_cases": "Noncommutative groups and torsion groups with unbounded element orders are included. Adjacent equalities and an empty common intersection are allowed. One belongs to every spectrum.",
+        "correspondence": {
+          "conclusion": "For each such group there is a positive-indexed asymptotically strictly decreasing sequence whose full product intersection spectrum differs from {1} and from all positive integers.",
+          "correspondence": "Unfold membership in H*ₙ(G) into a sequence and its full spectrum. PNat models the positive indices, and 0 < h restricts natural exponents to the source’s positive integers.",
+          "definitions": "Sections 1–2, pp. 1–3, define positive indices and lengths, exact ordered set products, the intersection spectrum, and asymptotically strictly decreasing sequences.",
+          "hypotheses": "The carrier is an infinite group and each element has some positive power equal to the unit. The group can have any infinite cardinality.",
+          "reviewer": "site-review-rhqzicpn0gw1zGF7yzTPZfd2Nr_rTsOthrMSrlmRtk8",
+          "scope": "The source’s first sentence after the group assumption asks to describe H_Q(G). The registered proposition corresponds to the separate final existence question.",
+          "source_statement": "Nathanson, arXiv:2604.04781v2, §4, printed p. 18, Problem 9, final sentence beginning “Must there exist X”."
+        },
+        "dependencies": "The target uses Mathlib pointwise set powers, positive naturals and set infinitude. The independent proof adapter invokes NathansonProblem9.result at TrureTuring revision 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "The carrier is a universe-polymorphic group. The sequence indices are positive naturals and each term is a subset of that carrier. All positive natural product lengths enter the spectrum.",
+        "evidence": {
+          "audit_sha256": "58dee39025f62c5a2a3b54a244d32d26133663d94006454b96ab91f79c84120e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "668cba5d0c07e1bf32c8e02fe367c4b3f4ca260d42c13e997dcb601ba59ac54d"
+        },
+        "nonvacuity": "Infinite elementary abelian two-groups meet the premises. A constant sequence fails asymptotic strictness, and the inclusion and exclusion of positive exponents require genuine spectrum separation.",
+        "preparer": "site-publication-f74b7f9b8951084368222a090a242cf8c7633312",
+        "reviewer": "site-review-rhqzicpn0gw1zGF7yzTPZfd2Nr_rTsOthrMSrlmRtk8",
+        "source_sha256": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69",
+        "target_digest": "c3fb026be4d383a3773413a856044cf039029aa9c7b4fe1e50b964ad0d53716f"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "f74b7f9b8951084368222a090a242cf8c7633312",
         "sha256": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c3fb026be4d383a3773413a856044cf039029aa9c7b4fe1e50b964ad0d53716f"
     }
   }
