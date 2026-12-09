@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The group $G$ may have any infinite cardinality, and its multiplication need not commute.",
+      "id": "infinite_group",
+      "lean_fragment": "∀ (G : Type u) [Group G] [Infinite G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Torsion means that for each $g\\in G$ there is a positive integer $n$ such that $g^n=1_G$.",
+      "id": "elementwise_torsion",
+      "lean_fragment": "(∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence $(A_q)_{q\\ge 1}$ of subsets of $G$ is asymptotically strictly decreasing if $A_{q+1}\\subseteq A_q$ for every $q\\ge 1$ and $A_{q+1}\\ne A_q$ for infinitely many $q$.",
+      "id": "decreasing_sequence",
+      "lean_fragment": "((∀ q, A (q + 1) ⊆ A q) ∧ {q | A q ≠ A (q + 1)}.Infinite)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a subset $B\\subseteq G$ and a positive integer $h$, let $B^h$ be the set of ordered products of exactly $h$ elements of $B$, with repetitions allowed. Write $\\mathbb N_{>0}=\\{1,2,\\ldots\\}$.",
+      "id": "positive_set_powers",
+      "lean_fragment": "0 < h ∧ (⋂ q, A q) ^ h = ⋂ q, (A q) ^ h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H((A_q))=\\left\\{h\\in\\mathbb N_{>0}:\\left(\\bigcap_{q\\ge1} A_q\\right)^h=\\bigcap_{q\\ge1} A_q^h\\right\\}.\n$$\nThe common intersection is allowed to be empty.",
+      "id": "full_spectrum",
+      "lean_fragment": "let X : Set ℕ := {h | 0 < h ∧ (⋂ q, A q) ^ h = ⋂ q, (A q) ^ h}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every such $G$ admit an asymptotically strictly decreasing sequence $(A_q)_{q\\ge1}$ for which $H((A_q))\\ne\\{1\\}$ and $H((A_q))\\ne\\mathbb N_{>0}$?",
+      "id": "simultaneous_existence",
+      "lean_fragment": "∃ A : ℕ+ → Set G,\n        let X : Set ℕ := {h | 0 < h ∧ (⋂ q, A q) ^ h = ⋂ q, (A q) ^ h}\n        ((∀ q, A (q + 1) ⊆ A q) ∧ {q | A q ≠ A (q + 1)}.Infinite) ∧\n          X ≠ {1} ∧ X ≠ {h : ℕ | 0 < h}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f74b7f9b8951084368222a090a242cf8c7633312",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target quantifies over the source’s groups and expresses the entire spectrum of one positive-indexed sequence, with both prescribed inequalities on that spectrum.",
+      "credit": "Melvyn B. Nathanson posed the final existence question of Problem 9 in arXiv:2604.04781v2, §4, p. 18. TrureTuring proved the stronger existence theorem for all infinite groups using a Ramsey theorem formalized by Yann Pequignot.",
+      "motivation": "The question tests whether exact-length ordered products commute with a decreasing intersection at some positive length above one and fail at another, in every infinite torsion group.",
+      "statement": "Let $G$ be an infinite torsion group. For a subset $B\\subseteq G$ and a positive integer $h$, let $B^h$ be the set of ordered products of exactly $h$ elements of $B$, with repetitions allowed. Write $\\mathbb N_{>0}=\\{1,2,\\ldots\\}$.\n\nA sequence $(A_q)_{q\\ge 1}$ of subsets of $G$ is asymptotically strictly decreasing if $A_{q+1}\\subseteq A_q$ for every $q\\ge 1$ and $A_{q+1}\\ne A_q$ for infinitely many $q$. Its product intersection spectrum is\n$$\nH((A_q))=\\left\\{h\\in\\mathbb N_{>0}:\\left(\\bigcap_{q\\ge1} A_q\\right)^h=\\bigcap_{q\\ge1} A_q^h\\right\\}.\n$$\nThe common intersection is allowed to be empty.\n\nMust every such $G$ admit an asymptotically strictly decreasing sequence $(A_q)_{q\\ge1}$ for which $H((A_q))\\ne\\{1\\}$ and $H((A_q))\\ne\\mathbb N_{>0}$?",
+      "title": "Nathanson’s Problem 9 on nontrivial proper product intersection spectra in infinite torsion groups"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留原文的群范围、序列的两个递减条件和完整的正整数谱，并对同一个谱要求两条不等式。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2604.04781v2 第 4 节第 18 页提出第 9 题末尾的存在性问题。TrureTuring 给出适用于所有无限群的肯定证明，其中使用 Yann Pequignot 形式化的 Ramsey 定理。",
+      "motivation": "本题研究每个无限挠群中能否选取一个渐近严格递减的子集序列，使定长乘积与共同交集在某个大于一的次数可交换，在另一个正整数次数不可交换。",
+      "statement": "设 $G$ 是无限挠群。对任意子集 $B\\subseteq G$ 和正整数 $h$，用 $B^h$ 表示恰取 $h$ 个 $B$ 中的元素按顺序相乘所得的集合，允许重复取同一元素。记 $\\mathbb N_{>0}=\\{1,2,\\ldots\\}$。\n\n称 $G$ 的子集序列 $(A_q)_{q\\ge 1}$ 渐近严格递减，如果对每个 $q\\ge 1$ 都有 $A_{q+1}\\subseteq A_q$，且有无穷多个 $q$ 满足 $A_{q+1}\\ne A_q$。该序列的乘积交集谱定义为\n$$\nH((A_q))=\\left\\{h\\in\\mathbb N_{>0}:\\left(\\bigcap_{q\\ge1} A_q\\right)^h=\\bigcap_{q\\ge1} A_q^h\\right\\}.\n$$\n共同交集可以为空。\n\n对每个这样的 $G$，是否都存在一个渐近严格递减的序列 $(A_q)_{q\\ge1}$，使得 $H((A_q))\\ne\\{1\\}$ 且 $H((A_q))\\ne\\mathbb N_{>0}$？",
+      "title": "Nathanson 第 9 题（无限挠群中非平凡乘积交集谱的存在性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085559-81B9-NathansonTorsionGroupNontrivialProductSpectrum",
+  "review_scope": {
+    "boundary_cases": "Noncommutative groups and torsion groups with unbounded element orders are included. Adjacent equalities and an empty common intersection are allowed. One belongs to every spectrum.",
+    "correspondence": {
+      "conclusion": "For each such group there is a positive-indexed asymptotically strictly decreasing sequence whose full product intersection spectrum differs from {1} and from all positive integers.",
+      "correspondence": "Unfold membership in H*ₙ(G) into a sequence and its full spectrum. PNat models the positive indices, and 0 < h restricts natural exponents to the source’s positive integers.",
+      "definitions": "Sections 1–2, pp. 1–3, define positive indices and lengths, exact ordered set products, the intersection spectrum, and asymptotically strictly decreasing sequences.",
+      "hypotheses": "The carrier is an infinite group and each element has some positive power equal to the unit. The group can have any infinite cardinality.",
+      "reviewer": "site-review-rhqzicpn0gw1zGF7yzTPZfd2Nr_rTsOthrMSrlmRtk8",
+      "scope": "The source’s first sentence after the group assumption asks to describe H_Q(G). The registered proposition corresponds to the separate final existence question.",
+      "source_statement": "Nathanson, arXiv:2604.04781v2, §4, printed p. 18, Problem 9, final sentence beginning “Must there exist X”."
+    },
+    "dependencies": "The target uses Mathlib pointwise set powers, positive naturals and set infinitude. The independent proof adapter invokes NathansonProblem9.result at TrureTuring revision 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "The carrier is a universe-polymorphic group. The sequence indices are positive naturals and each term is a subset of that carrier. All positive natural product lengths enter the spectrum.",
+    "nonvacuity": "Infinite elementary abelian two-groups meet the premises. A constant sequence fails asymptotic strictness, and the inclusion and exclusion of positive exponents require genuine spectrum separation.",
+    "preparer": "site-publication-f74b7f9b8951084368222a090a242cf8c7633312",
+    "reviewer": "site-review-rhqzicpn0gw1zGF7yzTPZfd2Nr_rTsOthrMSrlmRtk8",
+    "source_sha256": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69",
+    "target_digest": "c3fb026be4d383a3773413a856044cf039029aa9c7b4fe1e50b964ad0d53716f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "§4, p. 18, final question of Problem 9, beginning “Must there exist X …”.",
+    "path": "README.md",
+    "prior_credit": "Nathanson posed the existence question in Problem 9. TrureTuring contributors formalized an affirmative answer for every infinite group in NathansonProblem9.result, using an infinite Ramsey theorem formalized by Yann Pequignot.",
+    "revision": "f74b7f9b8951084368222a090a242cf8c7633312",
+    "sha256": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69"
+  },
+  "source_digest": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69",
+  "sources": {
+    "README.md": {
+      "sha256": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.Data.PNat.Basic\nimport Mathlib.Data.Set.Finite.Basic\n\nopen scoped Pointwise\n\nuniverse u\n\n/-- The final existence question in Nathanson's Problem 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [Infinite G],\n    (∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) →\n      ∃ A : ℕ+ → Set G,\n        let X : Set ℕ := {h | 0 < h ∧ (⋂ q, A q) ^ h = ⋂ q, (A q) ^ h}\n        ((∀ q, A (q + 1) ⊆ A q) ∧ {q | A q ≠ A (q + 1)}.Infinite) ∧\n          X ≠ {1} ∧ X ≠ {h : ℕ | 0 < h}\n",
+    "state": "preparing",
+    "target_digest": "c3fb026be4d383a3773413a856044cf039029aa9c7b4fe1e50b964ad0d53716f"
+  },
+  "target_id": "proposition"
+}

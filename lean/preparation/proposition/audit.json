@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Universe polymorphism permits arbitrary carrier sizes, and Group G admits both commutative and noncommutative multiplication.",
+      "clause": "infinite_group",
+      "conclusion": "For each group meeting those assumptions the existential sequence consists of subsets of that same carrier.",
+      "definitions": "Group G supplies a group law on the carrier and Infinite G requires the carrier to be infinite.",
+      "dependencies": "Lean uses Group and Infinite on the carrier. The later TrureTuring result can use these two instances directly.",
+      "hypotheses": "The source assumes an infinite torsion group. The next Lean binder states the elementwise torsion premise.",
+      "nonvacuity": "The direct sum of countably many cyclic groups of order two is an infinite group satisfying the torsion premise.",
+      "quantifiers": "The universal group binder precedes the choice of the sequence, so each admissible group can have its own witness.",
+      "scope_and_credit": "The group domain comes from Nathanson’s §4, printed p. 18, Problem 9. The formal solution extends existence to every infinite group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity can use n = 1. Groups with torsion orders of unbounded size are also included.",
+      "clause": "elementwise_torsion",
+      "conclusion": "The target asserts existence of the required sequence under the group’s elementwise torsion hypothesis.",
+      "definitions": "The equation uses the ordinary natural power of a group element and its unit, which expresses finite order.",
+      "dependencies": "Natural powers are supplied by the Group structure. The imported existence theorem uses the Group and Infinite instances alone.",
+      "hypotheses": "The explicit condition 0 < n is needed for finite order, since the zeroth power of any element is the identity.",
+      "nonvacuity": "In an infinite elementary abelian two-group every element has square equal to the unit, so the premise is realizable.",
+      "quantifiers": "For each g in the chosen group there is a positive n that may depend on g. The entire torsion premise precedes the sequence witness.",
+      "scope_and_credit": "The torsion premise belongs to Nathanson’s Problem 9. TrureTuring’s all-infinite-group result implies the published specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacent equalities are permitted at some indices. Infinitely many strict steps exclude eventually constant sequences.",
+      "clause": "decreasing_sequence",
+      "conclusion": "The two Lean conjuncts together put the sequence in the paper’s family of asymptotically strictly decreasing sequences.",
+      "definitions": "Inclusion of the next term in its predecessor together with inequality of the adjacent sets gives strict containment at the given index.",
+      "dependencies": "Mathlib supplies positive-natural addition, subset, set comprehension and infinitude. The upstream ASD unfolds to this conjunction.",
+      "hypotheses": "The witness lies in the fixed group. The decreasing condition and infinitely many strict drops apply to that single witness.",
+      "nonvacuity": "Distinct elements of an infinite group give strictly decreasing tails, so the sequence condition admits witnesses even with an empty common intersection.",
+      "quantifiers": "The existential A has type ℕ+ → Set G. Inclusion holds at every positive q, and the set of positive indices of strict drops is infinite.",
+      "scope_and_credit": "These are Nathanson’s §2, p. 3 definitions, used by the final sentence of Problem 9 through the spectrum family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h = 1 the set power equals the original set. For a positive h the power of the empty set is empty.",
+      "clause": "positive_set_powers",
+      "conclusion": "Both sides of the comparison use products of exactly h elements, with the left side taking all factors from the common intersection.",
+      "definitions": "Pointwise natural set powers iterate set multiplication. Each factor is chosen independently, and factor order is the written multiplication order.",
+      "dependencies": "The frozen import Mathlib.Algebra.Group.Pointwise.Set.Basic and open scoped Pointwise provide the pointwise powers of Set G.",
+      "hypotheses": "The power is evaluated on a subset of G, with h positive and with associativity supplied by the group law.",
+      "nonvacuity": "A repeated factor contributes its ordinary hth power whenever it belongs to the underlying set. This includes powers of a singleton.",
+      "quantifiers": "All positive natural h are tested. For each product, there is a factor choice from the indicated set at every one of the h positions.",
+      "scope_and_credit": "Nathanson defines the ordered h-fold product in §1, p. 1, for multiplicative semigroups. Here the ambient semigroup is the group G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is excluded. An empty core has empty positive powers, so equality then asks whether the intersection of the individual powers is empty.",
+      "clause": "full_spectrum",
+      "conclusion": "The Lean set has precisely the elements of the paper’s H((A_q)), identified as a subset of ordinary naturals through positivity.",
+      "definitions": "X is the full set of exponents where the power of the common intersection equals the intersection of the individual powers.",
+      "dependencies": "Lean uses indexed intersection and set equality. TrureTuring’s spectrum definition unfolds to the same positive-exponent comprehension.",
+      "hypotheses": "The same positive-indexed sequence supplies the sets on both sides. There is no hypothesis of a nonempty common intersection.",
+      "nonvacuity": "Exponent one always belongs because both sides reduce to the same common intersection. A strict inclusion for some h is required to exclude that h.",
+      "quantifiers": "For every natural exponent the comprehension tests positivity and the equality using intersections over all positive q.",
+      "scope_and_credit": "Nathanson defines H in §1, pp. 1–2, and the spectrum family of decreasing sequences in §2, p. 3. The paper explicitly considers empty cores.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since 1 belongs to every spectrum and 0 is excluded, the first inequality requires some included exponent above 1 and the second requires some missing positive exponent.",
+      "clause": "simultaneous_existence",
+      "conclusion": "The target states the affirmative answer. The witness spectrum differs from the singleton containing 1 and from the entire set of positive natural numbers.",
+      "definitions": "The source’s X belongs to H*ₙ(G) exactly when it is the full spectrum of such a sequence. Lean takes that sequence as the witness and defines X from it.",
+      "dependencies": "The proof adapter applies the pinned TrureTuring result at the chosen G and the two definitions unfold to the frozen conjunction.",
+      "hypotheses": "The group is infinite and torsion. The sequence is asymptotically strictly decreasing, with all terms subsets of the chosen group.",
+      "nonvacuity": "In the finite-cube-range construction 2 belongs and 3 is missing. In the infinite-cube-range construction 3 belongs and 2 is missing.",
+      "quantifiers": "For every admissible group there is one sequence whose spectrum simultaneously satisfies both inequalities. The sequence also witnesses membership in the spectrum family.",
+      "scope_and_credit": "Nathanson poses this existence question in the final sentence of Problem 9. TrureTuring supplies the affirmative proof, with Ramsey thinning credited to Yann Pequignot. The first sentence poses a separate classification question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "668cba5d0c07e1bf32c8e02fe367c4b3f4ca260d42c13e997dcb601ba59ac54d",
+  "repository": "lean4human/L4H-20261209-085559-81B9-NathansonTorsionGroupNontrivialProductSpectrum",
+  "reviewer_operation": "site-review-rhqzicpn0gw1zGF7yzTPZfd2Nr_rTsOthrMSrlmRtk8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Problem 9 asks for a spectrum in H*ₙ(G) other than both {1} and the positive integers, for each infinite torsion group G. By §§1–2, membership in H*ₙ(G) supplies one sequence of subsets of G indexed by the positive integers, with adjacent inclusions and infinitely many strict steps. Its spectrum is exactly the set of positive exponents for which the power of the common intersection equals the intersection of the powers. Conversely, any Lean witness gives that spectrum in H*ₙ(G), and the same two inequalities answer Nathanson’s question affirmatively. The classification of H_Q(G) is independently posed in the preceding sentence. Theorem 13 produces the singleton spectrum {1}, which is one of the two spectra excluded by the existence question. TrureTuring later supplies the affirmative result for all infinite groups.",
+  "source_digest": "5cd979c9fcde06bec74ec6666a6bb621ba21e4a73574d3dfeede71385980df69",
+  "target_id": "proposition"
+}
