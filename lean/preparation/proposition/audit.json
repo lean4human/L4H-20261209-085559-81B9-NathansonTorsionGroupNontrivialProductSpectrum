@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group may have uncountable cardinality or noncommutative multiplication. The sequence index type places no size bound on the group.",
+      "clause": "infinite_group",
+      "conclusion": "For each group in the domain the existential conclusion supplies a sequence of subsets of that very group.",
+      "definitions": "The Group instance supplies an associative multiplication, an identity and inverses. The Infinite instance expresses an infinite carrier.",
+      "dependencies": "Group and Infinite are the ambient typeclass hypotheses. The indexed intersection and powers later in the target use the same carrier.",
+      "hypotheses": "The opening sentence of Problem Nine supplies infinitude and torsion. The Lean implication records the latter immediately after the group binders.",
+      "nonvacuity": "A countable direct sum of groups of order two is an infinite torsion group, so the quantified class contains actual instances.",
+      "quantifiers": "The universal binder ranges over every group type in the chosen universe, with a group structure and an infinitude instance.",
+      "scope_and_credit": "Nathanson supplies the domain on page eighteen. The TrureTuring proof also works for groups outside the torsion class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is excluded since it always yields the identity. The identity element itself may use exponent one.",
+      "clause": "elementwise_torsion",
+      "conclusion": "This elementwise condition is the premise of the implication whose conclusion asks for the sequence in the same group.",
+      "definitions": "The natural power equals the identity of the given group. Positivity gives the multiplicative definition of a torsion element.",
+      "dependencies": "This clause uses the Group instance for the identity and natural powers and the usual strict order on natural numbers.",
+      "hypotheses": "Torsion is an assumption on every element of the already infinite group, with no global exponent bound in the domain.",
+      "nonvacuity": "The requirement distinguishes infinite torsion groups from groups with an element of infinite order, while permitting groups of exponent two.",
+      "quantifiers": "For each element a positive natural exponent is existentially bound inside the element quantifier, allowing a separate choice for each element.",
+      "scope_and_credit": "The first sentence of Nathanson’s Problem Nine says infinite torsion group. The formal proof covers this premise by a stronger group theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite stretches of equal terms are permitted. A decreasing sequence with only finitely many strict changes eventually stabilizes and fails the condition.",
+      "clause": "decreasing_sequence",
+      "conclusion": "The conjunction ensures the sequence qualifies for the paper’s family of asymptotically strictly decreasing sequences whose spectra enter the final question.",
+      "definitions": "The successor term is a subset of its predecessor. Inequality of the adjacent terms makes that inclusion strict, and infinitude of such indices expresses asymptotic strictness.",
+      "dependencies": "The successor on positive natural indices and infinitude of the set of changing indices express Section Two’s definition directly.",
+      "hypotheses": "The sequence lies in the given group and is indexed from one by the positive natural type. Strict changes need only occur infinitely often.",
+      "nonvacuity": "Infinitely many strict changes force infinitely many distinct terms, so the sequence also meets the paper’s standing requirement on infinite families.",
+      "quantifiers": "One sequence is chosen for the given group. Inclusion holds for every positive index and the positive indices of strict changes form an infinite set.",
+      "scope_and_credit": "The descending condition comes from Nathanson’s Section Two on page three and agrees with the upstream definition used by the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the pointwise power recovers the original set. At any positive length the power of an empty set is empty.",
+      "clause": "positive_set_powers",
+      "conclusion": "Both sides of the equality use the same power operation, applied to the common intersection on the left and to each term on the right.",
+      "definitions": "Mathlib’s pointwise power comprises ordered products of exactly the indicated length with repetition allowed, matching the product definition in Section One.",
+      "dependencies": "The Pointwise scope selects Mathlib’s set multiplication and natural powers. The underlying group multiplication determines the order of factors.",
+      "hypotheses": "The positivity guard restricts the natural exponent to positive integers. The only algebraic structure required for these products is available from the group.",
+      "nonvacuity": "Exact-length ordered products distinguish the product sets from elementwise powers and from products of up to that length.",
+      "quantifiers": "Each positive length ranges independently over the natural exponents. For a fixed length the product positions can each use any element of the indicated subset.",
+      "scope_and_credit": "Nathanson’s Section One on page one defines the ordered product without distinctness restrictions, and the formal proof uses this same operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the equality always holds. For an empty common intersection and positive exponent the equality holds exactly when the termwise power intersection is empty.",
+      "clause": "full_spectrum",
+      "conclusion": "The test is equality of the two sets of products. The revised Lean expression uses explicit indexed intersections for both sides of that same equality.",
+      "definitions": "The local set consists of all positive exponents for which the power of the common intersection equals the intersection of the powers.",
+      "dependencies": "Mathlib’s indexed intersection binds the positive index type through the sequence, and its pointwise powers are taken before or after intersection as displayed.",
+      "hypotheses": "The definition requires a sequence of subsets of the given group. There is no requirement that the common intersection contain an element.",
+      "nonvacuity": "Inclusion of the left side in the right follows from containment of the common intersection in every term. Membership requires the reverse inclusion as well.",
+      "quantifiers": "For every positive exponent, both indexed intersections range over every positive index of the very same chosen sequence.",
+      "scope_and_credit": "The spectrum comes from Nathanson’s Section One on page two. Section Two uses those complete spectra to form the family in the final question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because one is always in the spectrum and zero is excluded, the singleton inequality requires some length greater than one in the spectrum. The other inequality requires a missing positive length.",
+      "clause": "simultaneous_existence",
+      "conclusion": "The spectrum is different from the singleton containing one and from the full set of positive integers, exactly as the final question asks.",
+      "definitions": "The spectrum belongs to the paper’s family by virtue of the same sequence being asymptotically strictly decreasing. Its two comparisons are comparisons of sets.",
+      "dependencies": "Section Two’s family of spectra makes the existential sequence equivalent to the existence of the displayed spectrum. The fixed upstream theorem supplies that sequence.",
+      "hypotheses": "The only group hypotheses are infinitude and elementwise torsion. All sequence conditions needed for membership are conjoined inside the existential conclusion.",
+      "nonvacuity": "The two inequalities require different behaviors of one sequence. The always present length one alone cannot witness the first inequality.",
+      "quantifiers": "For every infinite torsion group there exists one sequence witnessing both inequalities at once. The full spectrum is determined by that witness.",
+      "scope_and_credit": "Nathanson posed this final question on page eighteen. The TrureTuring contributors proved it affirmatively, using an infinite Ramsey theorem formalized by Yann Pequignot.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "67a3df040be4670b8b7bad26b4ae2423f0d8a99680408747839f6ed7644f4941",
+  "repository": "lean4human/L4H-20261209-085559-81B9-NathansonTorsionGroupNontrivialProductSpectrum",
+  "reviewer_operation": "site-review-0As9MS8OOrLf88KcMSmE7urZV5iVCDw5wK0B4DJyE3U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target include the entire final existence question of Nathanson’s Problem Nine and the domain introduced in its opening sentence. Sections One and Two supply the definitions of positive exponent, ordered product, product intersection spectrum and asymptotic strictness. Unfolding membership in the family of sequence spectra yields one positive-indexed sequence, its full positive spectrum and the two simultaneous inequalities. The preceding request to describe the spectra of general infinite families is a separate question.",
+  "source_digest": "010fd180f0c0d5fdcdd25686636c685a7f11d6b8724829e48cbbf1c2a490d4d2",
+  "target_id": "proposition"
+}
