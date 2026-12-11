@@ -2,8 +2,6 @@
 import Target
 import D5.S3.Combinatorics.GroupWords.NathansonProblem9
 
-universe u
-
-theorem wishpool_solution : wishpool_target_prop.{u} := by
+theorem wishpool_solution : wishpool_target_prop := by
   intro G _ _ _
   exact D5.S3.Combinatorics.GroupWords.NathansonProblem9.result (G := G)
