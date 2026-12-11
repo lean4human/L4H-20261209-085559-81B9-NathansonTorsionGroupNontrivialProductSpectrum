@@ -24,6 +24,30 @@
           "value": "本题问在任意无限挠群内，能否使定长乘积与递减交集在某个大于一的次数可交换，同时在另一次数不可交换。"
         }
       },
+      "review": {
+        "boundary_cases": "The intersection may be empty and the exponent zero is excluded. Adjacent terms may be equal at individual indices. Length one always gives equality, and infinitely many indices must exhibit strict decrease.",
+        "correspondence": {
+          "conclusion": "Each such group admits a single sequence whose full positive spectrum differs from the singleton containing one and from the set of all positive integers.",
+          "correspondence": "A witness to membership in the paper’s family of spectra is exactly a sequence of the required kind with the given spectrum. The target binds that sequence and defines its spectrum directly.",
+          "definitions": "Sections One and Two define exact ordered products, the spectrum via equality with the intersection of termwise powers, and the family of spectra of asymptotically strictly decreasing sequences.",
+          "hypotheses": "The target uses a group of arbitrary infinite cardinality and gives every element some positive exponent taking it to the identity. The exponent can depend on the element.",
+          "reviewer": "site-review-0As9MS8OOrLf88KcMSmE7urZV5iVCDw5wK0B4DJyE3U",
+          "scope": "The source locator is the final existence sentence of Problem Nine. Its preceding sentence asks separately for a description of the spectra of infinite families for a given index set.",
+          "source_statement": "The final sentence of Melvyn B. Nathanson’s Problem Nine in Section Four on page eighteen asks for a nontrivial proper spectrum. Its opening sentence supplies an arbitrary infinite torsion group."
+        },
+        "dependencies": "The target uses Mathlib’s group, positive naturals, pointwise powers and indexed intersections. Nathanson’s definitions identify these operations with the ones in the source. The TrureTuring theorem supplies the affirmative proof.",
+        "domains": "The group ranges over an arbitrary universe. The sequence is indexed by positive integers and the exponent is a natural number subject to positivity. Every term is a subset of the same group.",
+        "evidence": {
+          "audit_sha256": "16758068e29ddfcc336144227246e283e5e6082f8a94a7acae3e37ba12ee96d4",
+          "owner_pull_request": 2,
+          "proposal_sha256": "67a3df040be4670b8b7bad26b4ae2423f0d8a99680408747839f6ed7644f4941"
+        },
+        "nonvacuity": "Infinite torsion groups exist, for example the direct sum of countably many groups of order two. Length one is automatic, so the two inequalities demand an additional equality and a genuine failure of equality.",
+        "preparer": "site-publication-1f7879e9ad82ce04d6311c3a1c85f8a71a547d6d",
+        "reviewer": "site-review-0As9MS8OOrLf88KcMSmE7urZV5iVCDw5wK0B4DJyE3U",
+        "source_sha256": "010fd180f0c0d5fdcdd25686636c685a7f11d6b8724829e48cbbf1c2a490d4d2",
+        "target_digest": "02ee2964cfb7b37dbc8b67accb9981c0c7ec4f3d73831760682d47d7e5f37e24"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "1f7879e9ad82ce04d6311c3a1c85f8a71a547d6d",
         "sha256": "010fd180f0c0d5fdcdd25686636c685a7f11d6b8724829e48cbbf1c2a490d4d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02ee2964cfb7b37dbc8b67accb9981c0c7ec4f3d73831760682d47d7e5f37e24"
     }
   }
